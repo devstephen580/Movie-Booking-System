@@ -1,0 +1,12 @@
+package com.devstephen.Movie.Booking.Web.Application.repos;
+
+import com.devstephen.Movie.Booking.Web.Application.dto.RegisterRequestDto;
+import com.devstephen.Movie.Booking.Web.Application.entities.User;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepo extends JpaRepository<User, Long> {
+
+  Optional<User> findByUsername(String username);
+
+}
