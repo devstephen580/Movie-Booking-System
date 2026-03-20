@@ -4,6 +4,7 @@ import com.devstephen.Movie.Booking.Web.Application.dto.LoginRequestDto;
 import com.devstephen.Movie.Booking.Web.Application.dto.LoginResponseDto;
 import com.devstephen.Movie.Booking.Web.Application.dto.RegisterRequestDto;
 import com.devstephen.Movie.Booking.Web.Application.entities.User;
+import com.devstephen.Movie.Booking.Web.Application.jwt.JwtService;
 import com.devstephen.Movie.Booking.Web.Application.repos.UserRepo;
 import java.util.HashSet;
 import java.util.Set;

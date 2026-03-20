@@ -28,9 +28,18 @@ public class UserController {
     return ResponseEntity.ok(authenticationService.registerNormalUser(registerRequestDto));
   }
 
-  @PostMapping("/loginuser")
+  @PostMapping("/login")
   public ResponseEntity<LoginResponseDto> loginAsUser(@RequestBody LoginRequestDto loginRequestDto){
     LoginResponseDto user = authenticationService.login(loginRequestDto);
     return ResponseEntity.ok(user);
   }
+
+  /*
+
+  @PostMapping("/loginadmin")
+  public ResponseEntity<LoginResponseDto> loginAsAdmin(@RequestBody LoginRequestDto loginRequestDto){
+    LoginResponseDto user = authenticationService.login(loginRequestDto);
+    return ResponseEntity.ok(user);
+  }
+   */
 }

@@ -43,14 +43,14 @@ public class ShowsController {
     return ResponseEntity.ok(showService.getAllShows());
   }
 
-  @GetMapping("/getshowsbymovie/{movieId}")
-  public ResponseEntity<List<Shows>> getShowsByMovieId(@PathVariable Long movieId){
-    return ResponseEntity.ok(showService.getShowsByMovieId(movieId));
+  @GetMapping("/getshowbymovie/{movieId}")
+  public ResponseEntity<List<Shows>> getShowByMovieId(@PathVariable Long movieId){
+    return ResponseEntity.ok(showService.getShowByMovieId(movieId));
   }
 
   @GetMapping("/getshowsbytheatre/{theatreId}")
   public ResponseEntity<List<Shows>> getShowsByTheatre(@PathVariable Long theatreId){
-    return ResponseEntity.ok(showService.getShowsByTheatreId(theatreId));
+    return ResponseEntity.ok(showService.getShowByTheatreId(theatreId));
   }
 
   @DeleteMapping("/deleteshow/{id}")

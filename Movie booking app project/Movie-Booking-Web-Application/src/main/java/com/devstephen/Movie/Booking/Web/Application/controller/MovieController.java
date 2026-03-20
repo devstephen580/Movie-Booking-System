@@ -43,7 +43,7 @@ public class MovieController {
 
   @GetMapping("/getallmovies")
   public ResponseEntity<List<Movie>> getAllMovies(){
-    return ResponseEntity.ok(movieService.getALlMovies());
+    return ResponseEntity.ok(movieService.getAllMovies());
   }
 
 //  Admin side

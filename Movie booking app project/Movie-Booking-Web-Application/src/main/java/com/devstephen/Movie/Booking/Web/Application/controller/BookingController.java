@@ -36,13 +36,19 @@ public class BookingController {
 
   }
 
-  @PutMapping("/{showId}")
-  public ResponseEntity<Booking> confirmBooking(@PathVariable Long showId){
-    return ResponseEntity.ok(bookingService.confirmBooking(showId));
+  @GetMapping("/getuserbookings/{id}")
+  public ResponseEntity<List<Booking>> getUserBookings(@PathVariable Long id){
+    return ResponseEntity.ok(bookingService.getUserBookings(id));
 
   }
 
-  @PutMapping("/{showId}/confirmpayment")
+  @PutMapping("/{id}/confirm")
+  public ResponseEntity<Booking> confirmBooking(@PathVariable Long id){
+    return ResponseEntity.ok(bookingService.confirmBooking(id));
+
+  }
+
+  @PutMapping("/{id}/cancel")
   public ResponseEntity<Booking> cancelBookings(@PathVariable Long id){
     return ResponseEntity.ok(bookingService.cancelBookings(id));
 

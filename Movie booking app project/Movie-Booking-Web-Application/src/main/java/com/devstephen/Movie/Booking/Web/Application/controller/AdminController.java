@@ -30,9 +30,4 @@ public class AdminController {
     return ResponseEntity.ok(user);
   }
 
-  @PostMapping("/loginadmin")
-  public ResponseEntity<LoginResponseDto> loginAsAdmin(@RequestBody LoginRequestDto loginRequestDto){
-    LoginResponseDto user = authenticationService.login(loginRequestDto);
-    return ResponseEntity.ok(user);
-  }
 }

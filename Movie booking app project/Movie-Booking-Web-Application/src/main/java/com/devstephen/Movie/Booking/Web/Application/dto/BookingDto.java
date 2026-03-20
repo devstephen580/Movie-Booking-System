@@ -10,9 +10,13 @@ public class BookingDto {
 
 //  private Long id;
   private Integer numberOfSeats;
+
+
   private LocalDateTime bookingTime;
   private Double price;
   private BookingStatus bookingStatus;
+
+
   private List<String> seatNumbers;
   private Long userId;
   private Long showId;

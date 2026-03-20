@@ -1,5 +1,6 @@
 package com.devstephen.Movie.Booking.Web.Application.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -33,6 +34,7 @@ public class User implements UserDetails {
   private List<Shows> shows;
 
   @OneToMany
+  @JsonIgnore
   private List<Booking> bookings;
 
   @ElementCollection(fetch = FetchType.EAGER)
@@ -41,7 +43,7 @@ public class User implements UserDetails {
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
     return roles.stream()
-                .map(roles -> new SimpleGrantedAuthority(roles))
+                .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
   }
 }

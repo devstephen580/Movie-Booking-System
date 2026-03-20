@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 public class MovieDto {
-  private Long id;
+//  private Long id;
   private String title; //name
   private String description;
   private String genre;

@@ -15,4 +15,4 @@ spring:
 
 jwt:
   secret: $2a$12$ChQ9PhQ2g2/fSA6DgqVYVeDIKq/qmJiJFH3ts./Wj2kKsEHoVZT92
-  expiration: 600000
+  expiration: 7200000

@@ -2,7 +2,6 @@ package com.devstephen.Movie.Booking.Web.Application.repos;
 
 import com.devstephen.Movie.Booking.Web.Application.bookingstatus.BookingStatus;
 import com.devstephen.Movie.Booking.Web.Application.entities.Booking;
-import com.devstephen.Movie.Booking.Web.Application.entities.Shows;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -1,16 +1,14 @@
 package com.devstephen.Movie.Booking.Web.Application.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import java.awt.print.Book;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import lombok.Data;
@@ -22,6 +20,7 @@ public class Shows {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
+
   private LocalDateTime showTime;
   private Double price;
 
@@ -34,5 +33,6 @@ public class Shows {
   private Theatre theatre;
 
   @OneToMany(mappedBy = "show", fetch = FetchType.LAZY)
+  @JsonIgnore
   private List<Booking> booking;
 }

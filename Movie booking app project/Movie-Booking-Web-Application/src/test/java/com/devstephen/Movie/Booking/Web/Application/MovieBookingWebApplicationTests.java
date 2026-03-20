@@ -10,4 +10,5 @@ class MovieBookingWebApplicationTests {
 	void contextLoads() {
 	}
 
+
 }

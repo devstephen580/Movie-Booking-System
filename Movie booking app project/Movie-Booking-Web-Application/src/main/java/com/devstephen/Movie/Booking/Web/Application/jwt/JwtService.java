@@ -1,4 +1,4 @@
-package com.devstephen.Movie.Booking.Web.Application.servies;
+package com.devstephen.Movie.Booking.Web.Application.jwt;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -26,7 +26,7 @@ public class JwtService {
     return extractClaims(jwtToken, Claims::getSubject);
   }
 
-  public <T> T extractClaims (String jwtToken, Function<Claims, T> claimsResolver){
+  private <T> T extractClaims (String jwtToken, Function<Claims, T> claimsResolver){
     final Claims claims = extractAllClaims(jwtToken);
     return claimsResolver.apply(claims);
   }
@@ -61,10 +61,10 @@ public class JwtService {
   public boolean isTokenValid(String jwtToken, UserDetails userDetails){
     final String username = extractUsername(jwtToken);
 
-    return (userDetails.getUsername().equals(username) && !isTokenExpeired(jwtToken));
+    return (userDetails.getUsername().equals(username) && !isTokenExpired(jwtToken));
   }
 
-  private boolean isTokenExpeired(String jwtToken){
+  private boolean isTokenExpired(String jwtToken){
     return extractExpiration(jwtToken).before(new Date());
   }
 
